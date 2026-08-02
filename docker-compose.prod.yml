@@ -46,8 +46,11 @@ services:
     expose:
       - "80"
     healthcheck:
-      # nginx:alpine ships busybox wget.
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost/"]
+      # nginx:alpine ships busybox wget. Use 127.0.0.1, not localhost: the
+      # container resolves localhost to ::1 first and nginx only listens on
+      # IPv4 (listen 80), so busybox wget gets ECONNREFUSED and the container
+      # never turns healthy — which would block cloudflared's depends_on.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 15s
       timeout: 5s
       retries: 5
