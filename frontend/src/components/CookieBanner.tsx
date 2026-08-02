@@ -5,6 +5,8 @@ interface CookieBannerProps {
     onNavigateToPrivacy: () => void;
 }
 
+const BRAND = '#0e5a6e';
+
 export function CookieBanner({ onNavigateToPrivacy }: CookieBannerProps) {
     const [isVisible, setIsVisible] = useState(false);
 
@@ -31,40 +33,44 @@ export function CookieBanner({ onNavigateToPrivacy }: CookieBannerProps) {
     if (!isVisible) return null;
 
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-4 animate-in slide-in-from-bottom duration-500">
-            <div className="max-w-6xl mx-auto bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-200/60 p-6">
+        <div className="fixed bottom-0 left-0 right-0 z-50 p-4 animate-fade-in">
+            <div className="max-w-4xl mx-auto bg-white/95 backdrop-blur-sm rounded-2xl border border-slate-200/70 shadow-pop p-5">
                 <div className="flex items-start gap-4">
                     {/* Icon */}
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-300/50">
-                        <Cookie className="w-6 h-6 text-white" />
+                    <div
+                        className="flex-shrink-0 w-11 h-11 rounded-xl flex items-center justify-center"
+                        style={{ backgroundColor: BRAND }}
+                    >
+                        <Cookie className="w-[20px] h-[20px] text-white" />
                     </div>
 
                     {/* Content */}
                     <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-semibold text-slate-800 mb-2 flex items-center gap-2">
-                            <Shield className="w-5 h-5 text-indigo-600" />
+                        <h3 className="text-[15px] font-semibold text-slate-800 flex items-center gap-2 mb-1">
+                            <Shield className="w-[17px] h-[17px]" style={{ color: BRAND }} />
                             We Value Your Privacy
                         </h3>
-                        <p className="text-sm text-slate-600 mb-4">
+                        <p className="text-[12.5px] text-slate-500 leading-relaxed mb-4">
                             We use cookies to enhance your experience, analyze site usage, and remember your preferences.
                             By clicking "Accept", you consent to our use of cookies. You can manage your preferences anytime in settings.
                         </p>
-                        <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-2.5">
                             <button
                                 onClick={handleAccept}
-                                className="px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-lg font-medium transition-all shadow-lg shadow-indigo-300/50 hover:shadow-xl text-sm"
+                                className="px-4 py-2 text-[12.5px] bg-[#0e5a6e] hover:bg-[#0c4c5d] text-white rounded-lg font-medium transition-colors"
                             >
                                 Accept All
                             </button>
                             <button
                                 onClick={handleDecline}
-                                className="px-6 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition-colors text-sm"
+                                className="px-4 py-2 text-[12.5px] bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 rounded-lg font-medium transition-colors"
                             >
                                 Decline Optional
                             </button>
                             <button
                                 onClick={onNavigateToPrivacy}
-                                className="text-sm text-indigo-600 hover:text-indigo-700 font-medium underline"
+                                className="px-2 py-2 text-[12.5px] font-medium hover:underline underline-offset-2 transition-colors"
+                                style={{ color: BRAND }}
                             >
                                 Privacy Policy
                             </button>
@@ -77,7 +83,7 @@ export function CookieBanner({ onNavigateToPrivacy }: CookieBannerProps) {
                         className="flex-shrink-0 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
                         aria-label="Close"
                     >
-                        <X className="w-5 h-5" />
+                        <X className="w-4 h-4" />
                     </button>
                 </div>
             </div>
